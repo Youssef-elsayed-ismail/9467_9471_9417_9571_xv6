@@ -65,7 +65,11 @@
 #ifdef LAB_PGTBL
 #define USYSCALL (TRAPFRAME - PGSIZE)
 
+
 struct usyscall {
   int pid;  // Process ID
 };
+#define USERTOP USYCALL
+#else
+#define USERTOP TRAPFRAME
 #endif
